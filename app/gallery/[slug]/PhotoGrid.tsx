@@ -17,11 +17,14 @@ type Tile = { cols: number; rows: number; lgWide: boolean; mobileWide: boolean }
 function bentoLayout(photos: GalleryPhoto[]): string[] {
   const tiles: Tile[] = photos.map((photo, i) => {
     const base = { lgWide: false, mobileWide: false };
+    const ratio = photo.width / photo.height;
+    const portrait = ratio < 0.85;
     // A 2×2 tile needs ~4 photos after it to back-fill around it; near the end
     // of an album it would leave an empty block beside it instead.
-    if (i % 7 === 0 && photos.length - i > 4) return { ...base, cols: 2, rows: 2 };
-    const ratio = photo.width / photo.height;
-    if (ratio < 0.85) return { ...base, cols: 1, rows: 2 };
+    // Portraits never get it: the 2×2 box is landscape (~1.3:1), so a portrait
+    // lost about half its height there, usually the heads.
+    if (i % 7 === 0 && !portrait && photos.length - i > 4) return { ...base, cols: 2, rows: 2 };
+    if (portrait) return { ...base, cols: 1, rows: 2 };
     if (ratio > 1.4 && i % 3 === 1) return { ...base, cols: 2, rows: 1 };
     return { ...base, cols: 1, rows: 1 };
   });
@@ -95,7 +98,9 @@ export function PhotoGrid({ photos }: { photos: GalleryPhoto[] }) {
         Bento grid: fixed-height rows, with some tiles spanning two columns or
         rows. grid-flow-dense back-fills holes left by big tiles, so the grid
         stays solid at any photo count. Tiles crop (object-cover); the lightbox
-        shows the full, uncropped photo.
+        shows the full, uncropped photo. The crop is aimed 25% from the top, not
+        the centre: in people photos the heads sit high, and a centred crop
+        trimmed them off first. Feet are the cheaper loss.
       */}
       <ul className="grid grid-flow-dense auto-rows-[160px] grid-cols-2 gap-3 sm:auto-rows-[200px] sm:gap-4 lg:grid-cols-4">
         {photos.map((photo, i) => (
@@ -113,7 +118,7 @@ export function PhotoGrid({ photos }: { photos: GalleryPhoto[] }) {
                   fill
                   unoptimized
                   sizes="(max-width: 1024px) 50vw, 25vw"
-                  className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                  className="object-cover object-[50%_25%] transition-transform duration-500 ease-out group-hover:scale-[1.04]"
                 />
               ) : (
                 <span className="grid h-full place-items-center p-6 text-sm text-muted-foreground">Preview unavailable</span>

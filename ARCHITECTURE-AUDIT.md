@@ -677,6 +677,14 @@ Compute where the ink actually is and where the crop window actually falls.
 are left dangling under the `<h1>` — a heading-level skip. `/classes` promotes its institute
 headings to `<h2>` for exactly this reason.
 
+### 9. Gallery tiles crop toward the top, and portraits never get the 2×2 tile
+`app/gallery/[slug]/PhotoGrid.tsx` fills each bento tile with `object-cover`, which trims
+overflow. With the default centred crop, tall photos lost heads first (seen on the live
+gallery). Two fixes: the crop is aimed at `object-[50%_25%]`, and the every-7th 2×2 feature
+tile (landscape, ~1.3:1) is skipped for portraits (ratio < 0.85), which take a tall tile instead.
+If a specific photo still crops badly, the next step is a per-photo focal point stored on the
+`photos` row, not reshaping images with AI.
+
 ---
 
 ## 12. Outstanding work
@@ -1283,4 +1291,15 @@ To pause it: `/hooks`, or delete the `Stop` block from `.claude/settings.json`.
 
      M app/components/events/UpcomingEvents.tsx
      M app/content/church.ts
+
+
+### 2026-11-20 19:49 — 1 file(s) changed · at `21f8cf2`
+
+    ?? .vscode/settings.json
+
+
+### 2026-11-27 11:33 — 2 file(s) changed · at `21f8cf2`
+
+     M app/gallery/[slug]/PhotoGrid.tsx
+    ?? .vscode/settings.json
 
