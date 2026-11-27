@@ -677,13 +677,17 @@ Compute where the ink actually is and where the crop window actually falls.
 are left dangling under the `<h1>` — a heading-level skip. `/classes` promotes its institute
 headings to `<h2>` for exactly this reason.
 
-### 9. Gallery tiles crop toward the top, and portraits never get the 2×2 tile
-`app/gallery/[slug]/PhotoGrid.tsx` fills each bento tile with `object-cover`, which trims
-overflow. With the default centred crop, tall photos lost heads first (seen on the live
-gallery). Two fixes: the crop is aimed at `object-[50%_25%]`, and the every-7th 2×2 feature
-tile (landscape, ~1.3:1) is skipped for portraits (ratio < 0.85), which take a tall tile instead.
-If a specific photo still crops badly, the next step is a per-photo focal point stored on the
-`photos` row, not reshaping images with AI.
+### 9. The gallery bento grid is packed in JS, not by CSS
+- **Positions:** `app/lib/bento.ts` (`packBento`) computes every tile's column/row, once for
+  the 2-column grid and once for the 4-column grid; `PhotoGrid.tsx` passes them as CSS
+  variables. Do not go back to `grid-auto-flow: dense`: it only fills a hole with a later tile
+  that fits exactly, and in a mostly-portrait album (1×2 tiles) 1-row holes stayed as visible
+  gaps on the live site. Skyline packing (always place at the lowest flat spot) cannot leave
+  holes; `npm run test:gallery` checks 3,000 random albums at both widths.
+- **Cropping:** tiles use `object-cover` aimed at `object-[50%_25%]`, because a centred crop cut
+  heads off first. Portraits never get the 2×2 feature tile (it is landscape, ~1.3:1). If a
+  specific photo still crops badly, the next step is a per-photo focal point on the `photos`
+  row, not reshaping images with AI.
 
 ---
 
@@ -1302,4 +1306,12 @@ To pause it: `/hooks`, or delete the `Stop` block from `.claude/settings.json`.
 
      M app/gallery/[slug]/PhotoGrid.tsx
     ?? .vscode/settings.json
+
+
+### 2026-11-27 11:47 — 4 file(s) changed · at `24d126c`
+
+     M app/gallery/[slug]/PhotoGrid.tsx
+     M package.json
+    ?? app/lib/bento.ts
+    ?? scripts/bento.test.mjs
 

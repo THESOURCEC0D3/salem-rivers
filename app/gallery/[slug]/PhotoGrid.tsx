@@ -1,54 +1,27 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { packBento, type Placement } from "@/app/lib/bento";
 import { createPublicClient } from "@/app/lib/supabase/public";
 import { ORIGINALS_BUCKET } from "@/app/lib/media-upload";
 import type { GalleryPhoto } from "@/app/lib/gallery";
 
 /**
- * Which tile shape a photo gets. A repeating rhythm (every 7th photo is a
- * 2×2 feature) keeps the grid varied but deliberate; orientation decides the
- * rest, so portraits get tall tiles and wide shots get wide ones and neither
- * is cropped into the wrong shape.
+ * Each tile's position, as CSS variables: one layout for the 2-column grid
+ * (phones and tablets) and one for the 4-column grid (lg and up). The classes
+ * on each <li> read them; the `lg:` ones take over at the lg breakpoint.
  */
-type Tile = { cols: number; rows: number; lgWide: boolean; mobileWide: boolean };
-
-function bentoLayout(photos: GalleryPhoto[]): string[] {
-  const tiles: Tile[] = photos.map((photo, i) => {
-    const base = { lgWide: false, mobileWide: false };
-    const ratio = photo.width / photo.height;
-    const portrait = ratio < 0.85;
-    // A 2×2 tile needs ~4 photos after it to back-fill around it; near the end
-    // of an album it would leave an empty block beside it instead.
-    // Portraits never get it: the 2×2 box is landscape (~1.3:1), so a portrait
-    // lost about half its height there, usually the heads.
-    if (i % 7 === 0 && !portrait && photos.length - i > 4) return { ...base, cols: 2, rows: 2 };
-    if (portrait) return { ...base, cols: 1, rows: 2 };
-    if (ratio > 1.4 && i % 3 === 1) return { ...base, cols: 2, rows: 1 };
-    return { ...base, cols: 1, rows: 1 };
-  });
-
-  // Close off the last row: if the cells don't divide evenly into rows, widen
-  // small tiles from the end (desktop only) until they do. Each widening adds
-  // one cell. Mobile is fixed separately so its 2-column layout is untouched.
-  const cells = (cols: number) => tiles.reduce((sum, t) => sum + Math.min(t.cols, cols) * t.rows, 0);
-  let lgGap = (4 - (cells(4) % 4)) % 4;
-  for (let i = tiles.length - 1; i >= 0 && lgGap > 0; i--) {
-    if (tiles[i].cols === 1 && tiles[i].rows === 1) { tiles[i].lgWide = true; lgGap--; }
-  }
-  if (cells(2) % 2 !== 0) {
-    const last = tiles.findLastIndex((t) => t.cols === 1 && t.rows === 1);
-    if (last >= 0) tiles[last].mobileWide = true;
-  }
-
-  return tiles.map((t) => [
-    t.cols === 2 || t.mobileWide ? "col-span-2" : "",
-    t.mobileWide && t.cols === 1 ? (t.lgWide ? "" : "lg:col-span-1") : "",
-    t.lgWide && t.cols === 1 ? "lg:col-span-2" : "",
-    t.rows === 2 ? "row-span-2" : "",
-  ].filter(Boolean).join(" "));
+function tileVars(mobile: Placement, desktop: Placement): CSSProperties {
+  return {
+    "--c": mobile.col, "--r": mobile.row, "--w": mobile.w, "--h": mobile.h,
+    "--lc": desktop.col, "--lr": desktop.row, "--lw": desktop.w, "--lh": desktop.h,
+  } as CSSProperties;
 }
+
+const TILE_POSITION =
+  "[grid-column:var(--c)/span_var(--w)] [grid-row:var(--r)/span_var(--h)] " +
+  "lg:[grid-column:var(--lc)/span_var(--lw)] lg:[grid-row:var(--lr)/span_var(--lh)]";
 
 export function PhotoGrid({ photos }: { photos: GalleryPhoto[] }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -56,7 +29,11 @@ export function PhotoGrid({ photos }: { photos: GalleryPhoto[] }) {
   const [downloading, setDownloading] = useState(false);
   const [error, setError] = useState("");
   const current = index === null ? null : photos[index];
-  const spans = useMemo(() => bentoLayout(photos), [photos]);
+  const layout = useMemo(() => {
+    const mobile = packBento(photos, 2);
+    const desktop = packBento(photos, 4);
+    return photos.map((_, i) => tileVars(mobile[i], desktop[i]));
+  }, [photos]);
 
   const open = (i: number) => { setIndex(i); setError(""); dialogRef.current?.showModal(); };
   const close = () => dialogRef.current?.close();
@@ -96,15 +73,15 @@ export function PhotoGrid({ photos }: { photos: GalleryPhoto[] }) {
     <>
       {/*
         Bento grid: fixed-height rows, with some tiles spanning two columns or
-        rows. grid-flow-dense back-fills holes left by big tiles, so the grid
-        stays solid at any photo count. Tiles crop (object-cover); the lightbox
+        rows. Every tile's position is computed by packBento (app/lib/bento.ts),
+        which cannot leave holes; CSS just draws them where told. Tiles crop (object-cover); the lightbox
         shows the full, uncropped photo. The crop is aimed 25% from the top, not
         the centre: in people photos the heads sit high, and a centred crop
         trimmed them off first. Feet are the cheaper loss.
       */}
-      <ul className="grid grid-flow-dense auto-rows-[160px] grid-cols-2 gap-3 sm:auto-rows-[200px] sm:gap-4 lg:grid-cols-4">
+      <ul className="grid auto-rows-[160px] grid-cols-2 gap-3 sm:auto-rows-[200px] sm:gap-4 lg:grid-cols-4">
         {photos.map((photo, i) => (
-          <li key={photo.id} className={`${spans[i]} group relative overflow-hidden rounded-2xl bg-muted`}>
+          <li key={photo.id} style={layout[i]} className={`${TILE_POSITION} group relative overflow-hidden rounded-2xl bg-muted`}>
             <button
               type="button"
               onClick={() => open(i)}

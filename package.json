@@ -9,7 +9,8 @@
     "lint": "eslint",
     "supabase:check": "node scripts/check-supabase.mjs",
     "test:media": "node --test scripts/media-upload.test.mjs",
-    "test:sermons": "node --test scripts/sermons.test.mjs"
+    "test:sermons": "node --test scripts/sermons.test.mjs",
+    "test:gallery": "node --test scripts/bento.test.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "0.12.7",
