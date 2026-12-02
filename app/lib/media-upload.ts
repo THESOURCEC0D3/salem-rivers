@@ -15,8 +15,11 @@ export interface PreparedPhoto {
 
 export async function preparePhoto(file: File): Promise<PreparedPhoto> {
   if (!file.size || file.size > MAX_ORIGINAL_BYTES) throw new Error("Choose a picture smaller than 50 MB.");
-  const extensions: Record<string, string> = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" };
-  if (!extensions[file.type]) throw new Error("Choose a JPG, PNG, or WebP picture.");
+  // AVIF needs supabase/migrations/20261129090000_allow_avif_originals.sql applied,
+  // or Storage and the photos table refuse it. Keep this list, the file picker's
+  // `accept` (AlbumManager.tsx) and that migration in step.
+  const extensions: Record<string, string> = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/avif": "avif" };
+  if (!extensions[file.type]) throw new Error("Choose a JPG, PNG, WebP, or AVIF picture.");
   let bitmap: ImageBitmap;
   try { bitmap = await createImageBitmap(file); }
   catch { throw new Error("This picture couldn’t be opened. Try exporting it as a JPG."); }

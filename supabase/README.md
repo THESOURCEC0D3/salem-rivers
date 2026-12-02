@@ -71,7 +71,7 @@ Create two private buckets using **Storage > New bucket**:
 
 | Bucket | Per-file limit | Allowed MIME types |
 | --- | --- | --- |
-| `gallery-originals` | 50 MB | `image/jpeg`, `image/png`, `image/webp` |
+| `gallery-originals` | 50 MB | `image/jpeg`, `image/png`, `image/webp`, `image/avif` (AVIF added by `20261129090000_allow_avif_originals.sql`) |
 | `gallery-previews` | 5 MB | `image/jpeg`, `image/png`, `image/webp` |
 
 Run `migrations/20261115195210_configure_gallery_storage.sql` once in a new SQL

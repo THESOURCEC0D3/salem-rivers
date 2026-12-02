@@ -4,6 +4,12 @@ import greeting1 from "../../public/images/Greeting1.jpg";
 import children1 from "../../public/images/children1.jpg";
 import event1 from "../../public/images/event1.jpg";
 import bishopHug from "../../public/images/Bishophug.jpg";
+import newimage2 from "../../public/images/newimage2.jpg";
+import newimage3 from "../../public/images/newimage3.jpg";
+import newimage4 from "../../public/images/newimage4.jpg";
+import newimage5 from "../../public/images/newimage5.jpg";
+import newimage15 from "../../public/images/newimage15.jpg";
+import newimage17 from "../../public/images/newimage17.jpg";
 
 /**
  * "A glimpse of us" photos, in grid order — the first is the featured tile.
@@ -12,23 +18,23 @@ import bishopHug from "../../public/images/Bishophug.jpg";
  */
 export const glimpseImages: { src: StaticImageData; alt: string }[] = [
   {
-    src: worship1,
+    src: newimage5,
     alt: "The congregation on their feet celebrating during a praise night service",
   },
   {
-    src: greeting1,
+    src: newimage15,
     alt: "Two members smiling as they arrive at the church gate for a service",
   },
   {
-    src: children1,
-    alt: "Children singing into microphones during children's church",
+    src: newimage3,
+    alt: "A group of members posing for a photo during a church gathering",
   },
   {
-    src: event1,
+    src: newimage4,
     alt: "The school band lined up outside to welcome arriving guests at a church event",
   },
   {
-    src: bishopHug,
+    src: newimage17,
     alt: "Two members sharing a warm embrace during a praise night service",
   },
 ];

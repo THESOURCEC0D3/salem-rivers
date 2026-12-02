@@ -227,7 +227,7 @@ export function AlbumManager({ initialAlbum, initialPhotos, initialCount, email 
         <p className="mt-2 text-sm text-muted-foreground">Choose up to 20 JPG, PNG, or WebP pictures at a time, up to 50 MB each. We’ll keep the originals for downloads and make smaller browsing previews.</p>
         <p className="mt-2 text-sm font-semibold">{album.is_published ? "This album is published. Completed uploads will become visible to visitors." : "These pictures stay private until you publish the album."}</p>
         <label className="mt-4 block text-sm font-semibold">Choose pictures
-          <input type="file" multiple accept="image/jpeg,image/png,image/webp" onChange={upload} disabled={busy} className="mt-2 block w-full text-sm file:mr-4 file:min-h-11 file:rounded-full file:border-0 file:bg-primary file:px-5 file:font-semibold file:text-white disabled:opacity-50" />
+          <input type="file" multiple accept="image/jpeg,image/png,image/webp,image/avif" onChange={upload} disabled={busy} className="mt-2 block w-full text-sm file:mr-4 file:min-h-11 file:rounded-full file:border-0 file:bg-primary file:px-5 file:font-semibold file:text-white disabled:opacity-50" />
         </label>
         {progress && <div role="status" className="mt-5"><p className="break-all text-sm">Uploading {progress.done} of {progress.total}: {progress.name}</p><progress max={progress.total} value={progress.done} className="mt-2 h-3 w-full accent-primary" /><p className="mt-1 text-xs">Keep this page open until the uploads finish.</p></div>}
       </div>

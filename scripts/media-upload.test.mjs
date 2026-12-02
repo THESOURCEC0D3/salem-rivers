@@ -105,6 +105,6 @@ test("a missing original prevents a picture being made visible", async () => {
 });
 
 test("unsupported files and empty files are rejected before image decoding", async () => {
-  await assert.rejects(preparePhoto(new File(["text"], "notes.txt", { type: "text/plain" })), /JPG, PNG, or WebP/);
+  await assert.rejects(preparePhoto(new File(["text"], "notes.txt", { type: "text/plain" })), /JPG, PNG, WebP, or AVIF/);
   await assert.rejects(preparePhoto(new File([], "empty.jpg", { type: "image/jpeg" })), /50 MB/);
 });

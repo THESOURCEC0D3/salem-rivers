@@ -689,6 +689,14 @@ headings to `<h2>` for exactly this reason.
   specific photo still crops badly, the next step is a per-photo focal point on the `photos`
   row, not reshaping images with AI.
 
+### 10. Allowed photo types live in four places
+JPG, PNG, WebP and AVIF are accepted. To add or remove a type, change all four or uploads fail
+at whichever one was missed: the file picker's `accept` (`AlbumManager.tsx`), the
+`extensions` map in `app/lib/media-upload.ts`, the `gallery-originals` bucket's
+`allowed_mime_types`, and the `photos_mime_type_check` constraint (the last two via a migration;
+see `20261129090000_allow_avif_originals.sql`). AVIF was added so originals take less of the
+free plan's 1 GB. Previews are always WebP regardless, so `gallery-previews` was not changed.
+
 ---
 
 ## 12. Outstanding work
@@ -1314,4 +1322,28 @@ To pause it: `/hooks`, or delete the `Stop` block from `.claude/settings.json`.
      M package.json
     ?? app/lib/bento.ts
     ?? scripts/bento.test.mjs
+
+
+### 2026-11-29 21:12 — 5 file(s) changed · at `6fc178a`
+
+     M app/admin/albums/[id]/AlbumManager.tsx
+     M app/lib/media-upload.ts
+     M scripts/media-upload.test.mjs
+     M supabase/README.md
+    ?? supabase/migrations/20261129090000_allow_avif_originals.sql
+
+
+### 2026-12-02 17:16 — 11 file(s) changed · at `6fc178a`
+
+     M app/admin/albums/[id]/AlbumManager.tsx
+     M app/lib/media-upload.ts
+     M scripts/media-upload.test.mjs
+     M supabase/README.md
+    ?? public/images/newimage1.jpg
+    ?? public/images/newimage2.jpg
+    ?? public/images/newimage3.jpg
+    ?? public/images/newimage4.jpg
+    ?? public/images/newimage5.jpg
+    ?? public/images/newimage6.jpg
+    ?? supabase/migrations/20261129090000_allow_avif_originals.sql
 
