@@ -813,6 +813,8 @@ are safe to delete:
 Archbishop Sam-Amaga.png   Archbishop.jpg        Bishop-Hillary.png
 Hero-Congregation.jpg      HeroImage2.jpg        technicalimage1.jpeg
 technicalimage3.jpeg       ushering-department-image.jpg
+HeroImage3-clean.png      <- orphaned 2026-12-15, when the homepage hero moved to hero-worship.jpg
+newimg3.jpeg      <- KEEP: the uncropped source of hero-worship.jpg (top 56px = dated LED banner)
 salem-logo-1.png  <- KEEP: the untrimmed source artwork for salem-logo-nav.png
 salem-logo-2.png  <- KEEP: the stacked lockup; its emblem is the favicon source (§7)
 ```
@@ -1346,4 +1348,23 @@ To pause it: `/hooks`, or delete the `Stop` block from `.claude/settings.json`.
     ?? public/images/newimage5.jpg
     ?? public/images/newimage6.jpg
     ?? supabase/migrations/20261129090000_allow_avif_originals.sql
+
+
+### 2026-12-15 16:07 — 4 file(s) changed · at `df53573`
+
+    ?? public/images/newimg1.jpeg
+    ?? public/images/newimg2.jpeg
+    ?? public/images/newimg3.jpeg
+    ?? public/images/newimg4.jpeg
+
+
+### 2026-12-15 16:14 — 7 file(s) changed · at `df53573`
+
+     M app/components/home/Hero.tsx
+    ?? public/images/hero-worship.jpg
+    ?? public/images/newimg1.jpeg
+    ?? public/images/newimg2.jpeg
+    ?? public/images/newimg3.jpeg
+    ?? public/images/newimg4.jpeg
+    ?? public/images/newimg5.jpeg
 

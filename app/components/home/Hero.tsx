@@ -14,10 +14,15 @@ export function Hero() {
       {/* Solid dark base — what shows while the photo streams in, so text never flashes unreadable */}
       <div className="absolute inset-0 -z-30 bg-[#100a17]" />
 
-      {/* The service, full bleed. This is the LCP image, hence priority. */}
+      {/*
+        The service, full bleed. This is the LCP image, hence priority.
+        hero-worship.jpg is newimg3.jpeg with the top 56px cut off: that strip
+        was the LED banner reading "2026 THE CONQUEST OF…", which would date the
+        homepage. Keep newimg3.jpeg as the untouched source.
+      */}
       <Image
-        src="/images/HeroImage3-clean.png"
-        alt="A Salem City of Faith service, with the minister preaching on stage and the choir behind him"
+        src="/images/hero-worship.jpg"
+        alt="The minister in gold leading worship on stage with women in white headwraps, as the congregation lifts their hands"
         fill
         priority
         sizes="100vw"
@@ -25,18 +30,21 @@ export function Hero() {
       />
 
       {/*
-        Left-weighted scrim. This photo is already dark, so it needs far less help than
-        a bright one: heavy only under the copy, then clearing completely from md up so
-        the stage, choir and LED wall stay visible. Mobile keeps a black/25 floor on the
-        right because the copy spans most of the width there.
+        Left-weighted scrim. This photo is bright: white outfits and headwraps run
+        across the left half, exactly under the white heading and pills, so the
+        middle stop is much darker than it was for the old (dark) photo. It still
+        clears to transparent on the right from md up, so the minister and the
+        raised hands stay vivid. Mobile keeps a black/40 floor on the right because
+        the copy spans most of the width there.
+        If the hero photo changes again, re-tune these stops: a dark photo needs less.
       */}
-      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-black/90 via-black/60 to-black/25 md:via-black/45 md:to-transparent" />
+      <div className="absolute inset-0 -z-10 bg-linear-to-r from-black/90 via-black/75 to-black/40 md:via-black/65 md:to-transparent" />
       {/*
         Light bottom vignette. The photo's lower third is already near-black silhouetted
         congregation, so the CTAs read fine over it — this just settles the edge rather
         than blacking it out (the burned-in logo that needed hiding is gone from this cut).
       */}
-      <div className="absolute inset-x-0 bottom-0 -z-10 h-1/3 bg-gradient-to-t from-black/40 to-transparent" />
+      <div className="absolute inset-x-0 bottom-0 -z-10 h-1/3 bg-linear-to-t from-black/40 to-transparent" />
 
       {/*
         Deliberately wider than the site Container (max-w-6xl): the copy hugs the left
