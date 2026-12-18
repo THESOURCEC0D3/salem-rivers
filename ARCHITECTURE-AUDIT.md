@@ -829,6 +829,8 @@ salem-logo-2.png  <- KEEP: the stacked lockup; its emblem is the favicon source 
 > |---|---|
 > | `event1.jpg` | **USED** — `glimpseImages.ts`, the school-band photo |
 > | `Event1.jpeg` | **USED** — `eventImages.ts`, Covenant Week flyer |
+> | `q2-thanksgiving.jpeg` | **USED** — 2nd Quarter Thanksgiving (2 Aug). Restored from git as this name after `Thanksgiving.jpeg` was deleted |
+> | `thanksgiving.jpg` | **USED** — 3rd Quarter Thanksgiving (6 Dec). A different service: never swap it in for the Q2 flyer |
 > | `Archbishop.png` | **USED** — `leaderImages.ts` |
 > | `Archbishop.jpg` | unused |
 >
@@ -1367,4 +1369,15 @@ To pause it: `/hooks`, or delete the `Stop` block from `.claude/settings.json`.
     ?? public/images/newimg3.jpeg
     ?? public/images/newimg4.jpeg
     ?? public/images/newimg5.jpeg
+
+
+### 2026-12-18 16:42 — 7 file(s) changed · at `284f3d0`
+
+     M app/components/eventImages.ts
+     M app/content/church.ts
+     D public/images/Thanksgiving.jpeg
+    ?? public/images/picnichangout.jpeg
+    ?? public/images/q2-thanksgiving.jpeg
+    ?? public/images/superconquestnight.jpg
+    ?? public/images/thanksgiving.jpg
 

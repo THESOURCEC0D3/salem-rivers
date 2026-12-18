@@ -670,11 +670,36 @@ export const church = {
    * The homepage's "next event" is simply `events.upcoming[0]`.
    */
   events: {
-    // Empty on purpose: nothing scheduled. Both the homepage (NextEvent) and the
-    // Events page (UpcomingEvents) show a "no event coming up" state for this.
-    // `as`, not `satisfies`: an empty [] would otherwise be typed never[], and
-    // every component reading e.title etc. would fail to compile.
-    upcoming: [] as ChurchEvent[],
+    // Nearest first; the homepage card shows upcoming[0]. When this list is
+    // empty, the homepage (NextEvent) and the Events page (UpcomingEvents) show a
+    // "no event coming up" state. Keep `as`, not `satisfies`: if the list is ever
+    // emptied, [] would otherwise be typed never[] and fail to compile.
+    //
+    // ⚠ Not date-aware: move each entry to `past` after its date (same id).
+    upcoming: [
+      {
+        // Teens only (10–19). The flyer carries the ticket price, payment
+        // details and enquiry number, so the blurb doesn't repeat them.
+        id: "teens-picnic-hangout",
+        title: "Teens Church End of the Year Picnic Hangout",
+        date: "Saturday, 19 December 2026",
+        time: "12:00 PM",
+        location: "Venue shared with registered participants",
+        blurb:
+          "The Word, fun, games, music, food and more, for teens aged 10 to 19. Dress code: jersey and jeans. Come with a love food gift for 5 persons. Ticket details are on the flyer.",
+        flyer: "[Teens Picnic Hangout flyer]",
+      },
+      {
+        id: "salem-super-conquest-night",
+        title: "Salem Super Conquest Night: Global Service",
+        date: "Thursday, 31 December 2026",
+        time: "8:00 PM",
+        location: "Church Auditorium, Salem City of Faith, #1 Faith Avenue, Rumuomasi, Port Harcourt",
+        blurb:
+          "Cross over into 2027 with Archbishop Dr. Sam Amaga and Bishop Hilary Ogoliegbune, host, at our end-of-year global service.",
+        flyer: "[Salem Super Conquest Night flyer]",
+      },
+    ] as ChurchEvent[],
     /*
      * Past events, MOST RECENT FIRST. Real events only — the invented placeholder
      * entries that used to pad this list out have been deleted.
@@ -689,6 +714,14 @@ export const church = {
      * the move — a past card only shows the flyer, the title and the date.
      */
     past: [
+      {
+        // A different service from q2-thanksgiving below (2 August), with its
+        // own flyer. Don't merge the two.
+        id: "q3-thanksgiving",
+        title: "3rd Quarter Thanksgiving",
+        date: "6 December 2026",
+        photo: "[3rd Quarter Thanksgiving service]",
+      },
       {
         // Moved from `upcoming` once the conference ended. Same id, so the
         // flyer follows it across via `eventImages`.
